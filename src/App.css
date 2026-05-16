@@ -1,0 +1,377 @@
+/* ═══════════════════════════════════════════════════
+   DESIGN TOKENS & GLOBAL STYLES
+   Vanaiyan Kirupagaran — Portfolio
+   ═══════════════════════════════════════════════════ */
+
+/* ── Palette ── */
+:root {
+  --bg-base: #250902;
+  --bg-surface: #38040e;
+  --accent-dark: #640d14;
+  --accent-mid: #800e13;
+  --accent-bright: #ad2831;
+  --text-primary: #f5e6e0;
+  --text-muted: rgba(245, 230, 224, 0.55);
+  --text-dim: rgba(245, 230, 224, 0.3);
+
+  /* Glow */
+  --glow-sm: 0 0 10px rgba(173, 40, 49, 0.4);
+  --glow-md: 0 0 25px rgba(173, 40, 49, 0.35);
+  --glow-lg: 0 0 60px rgba(173, 40, 49, 0.25);
+  --glow-text: 0 0 20px rgba(173, 40, 49, 0.6);
+
+  /* Typography */
+  --font-mono: 'Space Mono', monospace;
+  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+
+  /* Spacing */
+  --section-pad: clamp(3rem, 8vw, 8rem);
+  --content-max: 1200px;
+
+  /* Z-layers */
+  --z-three: 0;
+  --z-particles: 1;
+  --z-content: 10;
+  --z-nav: 100;
+  --z-cursor: 200;
+}
+
+/* ── Reset ── */
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: var(--font-body);
+  background: var(--bg-base);
+  color: var(--text-primary);
+  line-height: 1.6;
+  overflow-x: hidden;
+  min-height: 100vh;
+  cursor: none;
+}
+
+/* Restore default cursor on mobile / touch */
+@media (pointer: coarse), (max-width: 768px) {
+  body { cursor: auto; }
+}
+
+a {
+  color: var(--accent-bright);
+  text-decoration: none;
+  transition: color 0.3s ease, text-shadow 0.3s ease;
+}
+
+a:hover {
+  color: var(--text-primary);
+  text-shadow: var(--glow-text);
+}
+
+::selection {
+  background: var(--accent-bright);
+  color: var(--text-primary);
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-base);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--accent-dark);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent-mid);
+}
+
+/* ── Section Base ── */
+.section {
+  position: relative;
+  min-height: 100vh;
+  padding: var(--section-pad) clamp(1.5rem, 5vw, 4rem);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  perspective: 1200px;
+  z-index: var(--z-content);
+}
+
+.section-label {
+  font-family: var(--font-mono);
+  font-size: clamp(0.65rem, 1.2vw, 0.8rem);
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  color: var(--accent-bright);
+  margin-bottom: 2rem;
+  opacity: 0.8;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.section-label::before {
+  content: '//';
+  color: var(--text-dim);
+}
+
+.section-label::after {
+  content: '';
+  width: 40px;
+  height: 1px;
+  background: linear-gradient(90deg, var(--accent-bright), transparent);
+}
+
+/* ── Global Layers ── */
+.three-canvas-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: var(--z-three);
+  pointer-events: none;
+}
+
+.particle-canvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: var(--z-particles);
+  pointer-events: none;
+}
+
+/* ── Custom Cursor ── */
+.cursor-dot {
+  position: fixed;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--text-primary);
+  pointer-events: none;
+  z-index: calc(var(--z-cursor) + 1);
+  transform: translate(-50%, -50%);
+  transition: width 0.25s cubic-bezier(0.23, 1, 0.32, 1),
+              height 0.25s cubic-bezier(0.23, 1, 0.32, 1),
+              background 0.25s ease,
+              opacity 0.3s ease;
+  will-change: left, top;
+  mix-blend-mode: difference;
+}
+
+.cursor-dot--hover {
+  width: 40px;
+  height: 40px;
+  background: transparent;
+  border: 2px solid var(--accent-bright);
+  mix-blend-mode: normal;
+}
+
+.cursor-halo {
+  position: fixed;
+  width: 300px;
+  height: 300px;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: var(--z-cursor);
+  background: radial-gradient(circle, rgba(173, 40, 49, 0.1) 0%, transparent 70%);
+  transform: translate(-50%, -50%);
+  transition: width 0.4s ease, height 0.4s ease, opacity 0.3s ease;
+  will-change: left, top;
+  mix-blend-mode: screen;
+}
+
+.cursor-halo--hover {
+  width: 450px;
+  height: 450px;
+  background: radial-gradient(circle, rgba(173, 40, 49, 0.15) 0%, transparent 70%);
+}
+
+/* ── Glass Card ── */
+.glass-card {
+  background: linear-gradient(
+    135deg,
+    rgba(56, 4, 14, 0.6),
+    rgba(37, 9, 2, 0.8)
+  );
+  border: 1px solid rgba(173, 40, 49, 0.2);
+  border-radius: 16px;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  padding: 2rem;
+  transition: transform 0.4s cubic-bezier(0.23, 1, 0.32, 1),
+              box-shadow 0.4s ease,
+              border-color 0.4s ease;
+}
+
+.glass-card:hover {
+  border-color: rgba(173, 40, 49, 0.5);
+  box-shadow: var(--glow-md);
+}
+
+/* ── Scroll Reveal ── */
+.reveal {
+  opacity: 0;
+  transform: translateY(40px) translateZ(-50px);
+  transition: opacity 0.8s cubic-bezier(0.23, 1, 0.32, 1),
+              transform 0.8s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0) translateZ(0);
+}
+
+/* Stagger children */
+.reveal-stagger > * {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.reveal-stagger.visible > *:nth-child(1) { transition-delay: 0.1s; opacity: 1; transform: translateY(0); }
+.reveal-stagger.visible > *:nth-child(2) { transition-delay: 0.2s; opacity: 1; transform: translateY(0); }
+.reveal-stagger.visible > *:nth-child(3) { transition-delay: 0.3s; opacity: 1; transform: translateY(0); }
+.reveal-stagger.visible > *:nth-child(4) { transition-delay: 0.4s; opacity: 1; transform: translateY(0); }
+.reveal-stagger.visible > *:nth-child(5) { transition-delay: 0.5s; opacity: 1; transform: translateY(0); }
+.reveal-stagger.visible > *:nth-child(6) { transition-delay: 0.6s; opacity: 1; transform: translateY(0); }
+
+/* ── Utility ── */
+.mono {
+  font-family: var(--font-mono);
+}
+
+.accent {
+  color: var(--accent-bright);
+}
+
+.glow-border {
+  box-shadow: var(--glow-md), inset 0 0 30px rgba(173, 40, 49, 0.05);
+}
+
+/* ── Preloader ── */
+.preloader {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: var(--bg-base);
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5rem;
+  transition: opacity 0.6s ease, visibility 0.6s ease;
+}
+
+.preloader--done {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.preloader__bar {
+  width: clamp(120px, 30vw, 300px);
+  height: 2px;
+  background: var(--accent-dark);
+  border-radius: 2px;
+  position: relative;
+  overflow: hidden;
+}
+
+.preloader__bar::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--accent-bright), var(--accent-mid));
+  border-radius: 2px;
+  animation: preloaderProgress 1.6s ease-out forwards;
+  box-shadow: 0 0 12px rgba(173, 40, 49, 0.6);
+}
+
+@keyframes preloaderProgress {
+  0% { width: 0%; }
+  80% { width: 90%; }
+  100% { width: 100%; }
+}
+
+.preloader__text {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+  display: flex;
+}
+
+.preloader__text span {
+  display: inline-block;
+  opacity: 0;
+  animation: preloaderLetter 0.5s ease forwards;
+}
+
+@keyframes preloaderLetter {
+  from { opacity: 0; transform: translateY(5px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ── Main visibility ── */
+.main--hidden {
+  opacity: 0;
+}
+
+.main--visible {
+  opacity: 1;
+  animation: mainFadeIn 0.8s ease forwards;
+}
+
+@keyframes mainFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* ── Performance: will-change hints ── */
+.three-canvas-container,
+.particle-canvas {
+  will-change: transform;
+}
+
+.reveal {
+  will-change: transform, opacity;
+}
+
+.intro-letter {
+  will-change: transform, opacity;
+}
+
+.skill-pill {
+  will-change: transform, opacity;
+}
+
+.timeline-card {
+  will-change: transform;
+}
+
+.project-card {
+  will-change: transform;
+}
